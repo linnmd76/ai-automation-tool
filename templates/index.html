@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Automation Tool</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <main class="layout">
+    <section class="card">
+      <h1>AI Automation Tool</h1>
+      <p>Generate structured outputs from user input using reusable prompt workflows.</p>
+
+      <div class="controls">
+        <select id="useCase">
+          {% for item in templates %}
+          <option value="{{ item }}">{{ item.title() }}</option>
+          {% endfor %}
+        </select>
+
+        <select id="tone">
+          <option value="professional">Professional</option>
+          <option value="friendly">Friendly</option>
+          <option value="persuasive">Persuasive</option>
+          <option value="concise">Concise</option>
+        </select>
+      </div>
+
+      <textarea id="userInput" rows="10" placeholder="Describe what you want the tool to generate..."></textarea>
+      <button id="generateBtn">Generate Output</button>
+      <p id="statusText">Ready</p>
+
+      <section class="output-card">
+        <h2>Generated Output</h2>
+        <pre id="outputText">Your generated result will appear here.</pre>
+      </section>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
